@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Savein's Moto - Catalogo 125</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;900&family=Montserrat:ital,wght@1,300&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-image"></div>
+    <video autoplay muted loop id="bg-video">
+        <source src="assets/Liquid.mp4" type="video/mp4">
+    </video>
+    <div class="overlay"></div>
+
+    <section class="home-section">
+        <h1>SAVEIN'S MOTO</h1>
+        <div class="start-container">
+            <button class="power-button" onclick="scrollToCatalog()">
+                <span class="power-icon">⏻</span>
+            </button>
+            <p class="cyan-text">SYSTEM START</p>
+        </div>
+    </section>
+
+    <section id="catalog" class="catalog-section">
+        <h2 class="section-title">CATALOGO 125</h2>
+        
+        <div class="moto-grid">
+            <div class="moto-card ktm" onclick="showDetails('ktm-details')">
+                <img src="assets/ktm.png" alt="KTM 125 EXC">
+                <h3>KTM 125 EXC</h3>
+                <span class="view-details">DETTAGLI</span>
+            </div>
+
+            <div class="moto-card tm" onclick="showDetails('tm-details')">
+                <img src="assets/tm.png" alt="TM SMR 125">
+                <h3>TM SMR 125</h3>
+                <span class="view-details">DETTAGLI</span>
+            </div>
+
+            <div class="moto-card husky" onclick="showDetails('husky-details')">
+                <img src="assets/husky.png" alt="HUSQVARNA TE 125">
+                <h3>HUSQVARNA TE 125</h3>
+                <span class="view-details">DETTAGLI</span>
+            </div>
+
+            <div class="moto-card gasgas" onclick="showDetails('gasgas-details')">
+                <img src="assets/gasgas.png" alt="GASGAS EC 125">
+                <h3>GASGAS EC 125</h3>
+                <span class="view-details">DETTAGLI</span>
+            </div>
+
+            <div class="moto-card yamaha" onclick="showDetails('yamaha-details')">
+                <img src="assets/yamaha.png" alt="YAMAHA YZ 125">
+                <h3>YAMAHA YZ 125</h3>
+                <span class="view-details">DETTAGLI</span>
+            </div>
+        </div>
+    </section>
+
+    <div id="details-overlay" class="details-overlay" onclick="closeDetails()">
+        <div class="details-content" onclick="event.stopPropagation()">
+            <button class="close-btn" onclick="closeDetails()">✕</button>
+            <div id="details-data"></div>
+        </div>
+    </div>
+
+    <div class="signature">Designed by: Savein</div>
+
+    <script>
+        // Dati estratti dal tuo catalog_page.dart
+        const motoData = {
+            'ktm-details': {
+                brand: "KTM 125 EXC", lore: "L'arma definitiva per l'enduro. Nata per dominare i sentieri più stretti.",
+                motore: "Monocilindrico 2 tempi, 125cc, valvola TVC.", prezzo: "€ 9.400 circa."
+            },
+            'tm-details': {
+                brand: "TM SMR 125", lore: "Puro artigianato italiano da Pesaro. Telaio perimetrale in alluminio.",
+                motore: "2 tempi con componenti ricavati dal pieno.", prezzo: "€ 9.800 circa."
+            },
+            'husky-details': {
+                brand: "HUSQVARNA TE 125", lore: "Eleganza svedese. Telaietto in carbonio composito.",
+                motore: "2 tempi TPI o carburatore.", prezzo: "€ 9.600 circa."
+            },
+            'gasgas-details': {
+                brand: "GASGAS EC 125", lore: "Stile spagnolo, cuore austriaco. Pensata per chi vuole distinguersi.",
+                motore: "2 tempi a iniezione, potente ai bassi.", prezzo: "€ 9.100 circa."
+            },
+            'yamaha-details': {
+                brand: "YAMAHA YZ 125", lore: "La leggenda del sol levante. Fedele al carburatore, erogazione esplosiva.",
+                motore: "2 tempi con sistema YPVS.", prezzo: "€ 8.200 circa."
+            }
+        };
+
+        function scrollToCatalog() {
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function showDetails(id) {
+            const data = motoData[id];
+            document.getElementById('details-data').innerHTML = `
+                <h2>${data.brand}</h2>
+                <div class="info-block"><strong>LORE:</strong> ${data.lore}</div>
+                <div class="info-block"><strong>MOTORE:</strong> ${data.motore}</div>
+                <div class="info-block"><strong>PREZZO:</strong> ${data.prezzo}</div>
+            `;
+            document.getElementById('details-overlay').style.display = 'flex';
+        }
+
+        function closeDetails() {
+            document.getElementById('details-overlay').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
